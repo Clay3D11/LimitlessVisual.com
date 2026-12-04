@@ -20,6 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="popup-ad.css" />
   </head>
   <body>
     <a class="skip-link" href="#home">Skip to content</a>
@@ -777,6 +778,77 @@
       </div>
     </dialog>
 
+    <!-- ============ Pop-up ad ============
+         Shown on every page load, 1.2s after it opens (popup-ad.js, popup-ad.css).
+         The lane buttons open the matching pricing dialog through script.js
+         (data-pricing-target), so this markup must stay above <script src="script.js">. -->
+    <dialog class="ad-dialog" id="studio-ad" aria-labelledby="studio-ad-title">
+      <button class="ad-close" type="button" aria-label="Close offer" data-ad-close>&times;</button>
+
+      <div class="ad-media">
+        <!-- The video only loads when the ad opens -->
+        <video muted loop playsinline preload="none" data-src="assets/videos/Ads1.mp4" aria-hidden="true"></video>
+        <span class="ad-live"><span aria-hidden="true"></span>Now booking</span>
+      </div>
+
+      <div class="ad-body">
+        <div class="ad-pitch">
+          <p class="eyebrow">Limitless Studio &middot; Creative agency</p>
+          <h2 id="studio-ad-title">Content that turns attention into <em>revenue.</em></h2>
+          <p class="ad-lead">Cinematic video, high-converting ads, photography, and real estate media &mdash; shot, edited, and delivered ready to publish.</p>
+
+          <ul class="ad-proof" aria-label="Every project includes">
+            <li>4K delivery</li>
+            <li>Fast turnaround</li>
+            <li>Secure Stripe checkout</li>
+          </ul>
+
+          <div class="ad-actions">
+            <a class="button primary" href="#pricing" data-ad-close>Start a project <span aria-hidden="true">&rarr;</span></a>
+            <a class="button secondary" href="mailto:universal@limitlessvisual.com?subject=Custom%20Creative%20Quote" data-ad-close>Get a custom quote</a>
+          </div>
+        </div>
+
+        <div class="ad-lanes">
+          <p class="ad-lanes-title">Choose your lane</p>
+
+          <button class="ad-lane" type="button" data-pricing-target="pricing-realtors" data-ad-close>
+            <span class="ad-lane-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+            </span>
+            <span class="ad-lane-text"><strong>Realtors</strong><small>Listing videos &amp; drone</small></span>
+            <span class="ad-lane-price"><small>from</small>$299</span>
+          </button>
+
+          <button class="ad-lane" type="button" data-pricing-target="pricing-artists" data-ad-close>
+            <span class="ad-lane-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+            </span>
+            <span class="ad-lane-text"><strong>Artists</strong><small>Music videos &amp; VFX</small></span>
+            <span class="ad-lane-price"><small>from</small>$799</span>
+          </button>
+
+          <button class="ad-lane" type="button" data-pricing-target="pricing-campaigns" data-ad-close>
+            <span class="ad-lane-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M17 9a4 4 0 0 1 0 6"/><path d="M20 6a8 8 0 0 1 0 12"/></svg>
+            </span>
+            <span class="ad-lane-text"><strong>Brands</strong><small>Ads &amp; campaigns</small></span>
+            <span class="ad-lane-price"><small>from</small>$550</span>
+          </button>
+
+          <button class="ad-lane" type="button" data-pricing-target="pricing-agencies" data-ad-close>
+            <span class="ad-lane-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+            </span>
+            <span class="ad-lane-text"><strong>Agencies</strong><small>Creative partnerships</small></span>
+            <span class="ad-lane-price"><small>plan</small>Custom</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="ad-dismiss" type="button" data-ad-close>No thanks, I&rsquo;m just browsing</button>
+    </dialog>
+
     <!-- ============ Cart + checkout ============ -->
     <aside class="studio-cart" aria-hidden="true" data-cart-drawer>
       <div class="studio-cart-backdrop" data-cart-close></div>
@@ -829,5 +901,6 @@
     <div class="studio-toast" role="status" aria-live="polite" data-studio-toast></div>
 
     <script src="script.js"></script>
+    <script src="popup-ad.js"></script>
   </body>
 </html>
