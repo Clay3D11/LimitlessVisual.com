@@ -273,6 +273,10 @@
   line-height: 1.1;
 }
 
+.ad-lane-price[hidden] {
+  display: none;
+}
+
 .ad-lane-price small {
   color: var(--subtle);
   font-family: var(--font-sans);
